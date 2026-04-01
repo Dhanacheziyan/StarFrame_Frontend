@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="off_white">#FAFAFA</color>
+    <color name="elegant_red">#B71C1C</color>
+    <color name="glass_white">#4DFFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+
+    <!-- Learning Screen Theme -->
+    <color name="ivory_bg">#FCFBF4</color>
+    <color name="deep_blue">#1A237E</color>
+    <color name="charcoal">#333333</color>
+    <color name="slate_blue">#3F51B5</color>
+
+    <!-- My Talents Theme -->
+    <color name="sand_bg">#F2EBE3</color>
+    <color name="charcoal_dark">#121212</color>
+    <color name="muted_crimson">#7B1818</color>
+    <color name="tag_bg">#1A7B1818</color>
+
+    <!-- AI Assistant -->
+    <color name="chat_green">#10A37F</color>
+
+    <!-- New Theme Colors -->
+    <color name="starframe_blue">#1976D2</color>
+</resources>
