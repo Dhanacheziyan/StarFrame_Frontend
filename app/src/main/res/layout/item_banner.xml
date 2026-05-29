@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background Image -->
+    <ImageView
+        android:id="@+id/iv_banner_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/learning" />
+
+    <!-- Dark Scrim Gradient Overlay for text contrast -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/gradient_dark_overlay" />
+
+    <!-- Content overlay -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="20dp">
+
+        <!-- Banner Category Badge (Top-Left) -->
+        <TextView
+            android:id="@+id/tv_banner_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:background="@drawable/bg_banner_badge"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="5dp"
+            android:text="SPOTLIGHT"
+            android:textColor="#00E5FF"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="0.08" />
+
+        <!-- Banner Text Content (Bottom) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_banner_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Title of Slide"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:fontFamily="sans-serif-black"
+                android:shadowColor="#80000000"
+                android:shadowRadius="8"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:lineSpacingExtra="2dp" />
+
+            <TextView
+                android:id="@+id/tv_banner_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Subtitle of slide with interactive hint"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
+                android:shadowColor="#80000000"
+                android:shadowRadius="4"
+                android:shadowDx="0"
+                android:shadowDy="1" />
+
+        </LinearLayout>
+    </RelativeLayout>
+</FrameLayout>

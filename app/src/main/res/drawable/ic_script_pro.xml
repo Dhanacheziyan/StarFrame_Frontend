@@ -1,0 +1,60 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Clipboard Board (Slightly tilted) -->
+    <group android:rotation="-5" android:pivotX="50" android:pivotY="50">
+        <path
+            android:fillColor="#4A4E69"
+            android:pathData="M25,15 h55 v75 h-55 z" />
+
+        <!-- Paper -->
+        <path
+            android:fillColor="#FDF0F0"
+            android:pathData="M30,20 h45 v65 h-45 z" />
+
+        <!-- Top Clip (Glittering Metal) -->
+        <path
+            android:pathData="M40,12 h25 v12 h-25 z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:angle="0"
+                    android:type="linear">
+                    <item android:offset="0" android:color="#9BA1A6"/>
+                    <item android:offset="0.5" android:color="#FFFFFF"/>
+                    <item android:offset="1" android:color="#70757A"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Scenario Text (Simplified Lines) -->
+        <path
+            android:fillColor="#4A4E69"
+            android:pathData="M35,32 h20 v2 h-20 z M35,42 h35 v1 h-35 z M35,50 h35 v1 h-35 z M35,58 h35 v1 h-35 z M35,66 h35 v1 h-35 z M35,74 h35 v1 h-35 z" />
+
+        <!-- Pen/Pencil (Diagonal) -->
+        <group android:rotation="30" android:pivotX="60" android:pivotY="50">
+            <!-- Pen Body -->
+            <path
+                android:pathData="M58,30 h4 v40 h-4 z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:angle="0"
+                        android:type="linear">
+                        <item android:offset="0" android:color="#FFB703"/>
+                        <item android:offset="0.5" android:color="#FFD60A"/>
+                        <item android:offset="1" android:color="#FB8500"/>
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <!-- Pen Tip -->
+            <path
+                android:fillColor="#212529"
+                android:pathData="M58,70 l2,5 l2,-5 z" />
+        </group>
+    </group>
+
+</vector>

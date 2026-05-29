@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Rounded Background (Purple Gradient) -->
+    <path
+        android:pathData="M20,10 h60 a10,10 0 0,1 10,10 v60 a10,10 0 0,1 -10,10 h-60 a10,10 0 0,1 -10,-10 v-60 a10,10 0 0,1 10,-10 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="45"
+                android:type="linear">
+                <item android:offset="0" android:color="#4B0082"/>
+                <item android:offset="1" android:color="#9400D3"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Film Strip Frame (Dark) -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M25,30 h50 v40 h-50 z" />
+
+    <!-- Film Strip Holes (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,32 h4 v3 h-4 z M35,32 h4 v3 h-4 z M43,32 h4 v3 h-4 z M51,32 h4 v3 h-4 z M59,32 h4 v3 h-4 z M67,32 h4 v3 h-4 z M27,65 h4 v3 h-4 z M35,65 h4 v3 h-4 z M43,65 h4 v3 h-4 z M51,65 h4 v3 h-4 z M59,65 h4 v3 h-4 z M67,65 h4 v3 h-4 z" />
+
+    <!-- Inner Gradient Square (Rainbow/Sunset) -->
+    <path
+        android:pathData="M35,38 h30 v24 h-30 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="45"
+                android:type="linear">
+                <item android:offset="0" android:color="#E1306C"/>
+                <item android:offset="0.5" android:color="#FD1D1D"/>
+                <item android:offset="1" android:color="#FCAF45"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sparkles (Glittering stars) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,45 l2,-5 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 z M60,52 l1.5,-3 l1.5,3 l3,1.5 l-3,1.5 l-1.5,3 l-1.5,-3 l-3,-1.5 z M40,55 l1,-2 l1,2 l2,1 l-2,1 l-1,2 l-1,-2 l-2,-1 z" />
+
+    <!-- Magic Wand -->
+    <group android:rotation="-45" android:pivotX="50" android:pivotY="50">
+        <!-- Wand Handle -->
+        <path
+            android:fillColor="#1A1A1A"
+            android:pathData="M48,30 h4 v40 h-4 z" />
+        <!-- Wand Tip (White/Glow) -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48,30 h4 v10 h-4 z" />
+    </group>
+
+</vector>

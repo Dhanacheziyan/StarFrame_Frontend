@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/off_white">
+    android:background="@drawable/home_main_bg">
 
     <!-- Decorative elements -->
     <View
@@ -34,7 +34,6 @@
         android:layout_height="wrap_content"
         android:adjustViewBounds="true"
         android:src="@drawable/starframe_logo"
-        android:layout_marginTop="32dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -48,7 +47,7 @@
         android:layout_marginTop="16dp"
         app:cardBackgroundColor="@android:color/transparent"
         app:cardCornerRadius="24dp"
-        app:cardElevation="10dp"
+        app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -58,7 +57,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/glass_panel"
+            android:background="@drawable/bg_glass_card_glitter_pink"
             android:orientation="vertical"
             android:padding="28dp">
 
@@ -69,7 +68,7 @@
                 android:layout_gravity="center_horizontal"
                 android:fontFamily="sans-serif-medium"
                 android:text="Create Account"
-                android:textColor="@color/elegant_red"
+                android:textColor="@color/white"
                 android:textSize="28sp"
                 android:letterSpacing="0.05" />
 
@@ -80,7 +79,7 @@
                 android:layout_marginTop="24dp"
                 app:hintEnabled="false"
                 app:startIconDrawable="@drawable/ic_person"
-                app:startIconTint="@color/text_secondary"
+                app:startIconTint="#94A3B8"
                 app:boxBackgroundMode="none">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -91,8 +90,8 @@
                     android:hint="Full Name"
                     android:inputType="textPersonName"
                     android:paddingHorizontal="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="@color/white"
+                    android:textColorHint="#94A3B8"
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -103,7 +102,7 @@
                 android:layout_marginTop="12dp"
                 app:hintEnabled="false"
                 app:startIconDrawable="@drawable/ic_mail"
-                app:startIconTint="@color/text_secondary"
+                app:startIconTint="#94A3B8"
                 app:boxBackgroundMode="none">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -114,8 +113,8 @@
                     android:hint="Email"
                     android:inputType="textEmailAddress"
                     android:paddingHorizontal="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="@color/white"
+                    android:textColorHint="#94A3B8"
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -126,9 +125,9 @@
                 android:layout_marginTop="12dp"
                 app:hintEnabled="false"
                 app:startIconDrawable="@drawable/ic_lock"
-                app:startIconTint="@color/text_secondary"
+                app:startIconTint="#94A3B8"
                 app:endIconMode="password_toggle"
-                app:endIconTint="@color/text_secondary"
+                app:endIconTint="#94A3B8"
                 app:boxBackgroundMode="none">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -139,8 +138,8 @@
                     android:hint="Password"
                     android:inputType="textPassword"
                     android:paddingHorizontal="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="@color/white"
+                    android:textColorHint="#94A3B8"
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -151,9 +150,9 @@
                 android:layout_marginTop="12dp"
                 app:hintEnabled="false"
                 app:startIconDrawable="@drawable/ic_lock"
-                app:startIconTint="@color/text_secondary"
+                app:startIconTint="#94A3B8"
                 app:endIconMode="password_toggle"
-                app:endIconTint="@color/text_secondary"
+                app:endIconTint="#94A3B8"
                 app:boxBackgroundMode="none">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -164,8 +163,8 @@
                     android:hint="Confirm Password"
                     android:inputType="textPassword"
                     android:paddingHorizontal="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
+                    android:textColor="@color/white"
+                    android:textColorHint="#94A3B8"
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -174,7 +173,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="28dp"
-                android:background="@drawable/primary_button"
+                android:background="@drawable/primary_button_blue"
                 android:text="Sign Up"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
@@ -192,7 +191,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Already have an account? "
-                    android:textColor="@color/text_secondary"
+                    android:textColor="#94A3B8"
                     android:textSize="14sp" />
 
                 <TextView
@@ -200,7 +199,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Login"
-                    android:textColor="@color/elegant_red"
+                    android:textColor="#60A5FA"
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>

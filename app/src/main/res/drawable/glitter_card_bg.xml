@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The Glitter Gradient Border -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#C13584"
+                android:centerColor="#E1306C"
+                android:endColor="#F56040"
+                android:angle="45" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <!-- The White Inner Content Area -->
+    <item android:top="2dp" android:left="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+</layer-list>

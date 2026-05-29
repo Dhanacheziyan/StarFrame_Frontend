@@ -1,5 +1,6 @@
 package com.example.starframe;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
@@ -30,6 +31,10 @@ public class AdminReviewActivity extends AppCompatActivity {
                 onBackPressed();
             }
         });
+
+        // AI Assistant Button
+        findViewById(R.id.btn_ai_assistant).setOnClickListener(v -> 
+            startActivity(new Intent(this, AiAssistantActivity.class)));
 
         setupReviewList();
     }

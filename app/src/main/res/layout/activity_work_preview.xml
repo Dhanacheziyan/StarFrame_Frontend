@@ -3,161 +3,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/sand_bg">
+    android:background="#000000">
 
-    <!-- Header -->
-    <LinearLayout
-        android:id="@+id/preview_header"
+    <!-- Reels Scrolling Container -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewpager_reels"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="32dp"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical" />
 
-        <ImageButton
-            android:id="@+id/back_button"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_back"
-            app:tint="@color/charcoal_dark" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:fontFamily="sans-serif-medium"
-            android:text="Portfolio Preview"
-            android:textColor="@color/charcoal_dark"
-            android:textSize="20sp" />
-    </LinearLayout>
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingBottom="100dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/preview_header">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Work Preview Area -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:strokeWidth="0dp">
-
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="300dp">
-
-                    <ImageView
-                        android:id="@+id/work_preview_image"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:adjustViewBounds="true"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/starframe_logo"
-                        android:alpha="0.3"
-                        android:background="#D0C4B8" />
-
-                    <!-- Play Icon Overlay (Only for Videos) -->
-                    <ImageView
-                        android:id="@+id/video_play_icon"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_play"
-                        android:visibility="visible" />
-                </FrameLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Work Details -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="24dp"
-                android:paddingTop="8dp">
-
-                <TextView
-                    android:id="@+id/work_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="The Silent Frame"
-                    android:textColor="@color/charcoal_dark"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/work_metadata"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Video • Uploaded on Oct 24, 2023"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/work_description"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:lineSpacingExtra="6dp"
-                    android:text="A visual exploration of silence and stillness in an urban environment. This project focuses on framing subjects within minimalist backgrounds to evoke a sense of isolation."
-                    android:textColor="@color/charcoal_dark"
-                    android:textSize="15sp" />
-
-            </LinearLayout>
-
-            <!-- Bottom Action Buttons -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
-                android:orientation="horizontal"
-                android:paddingHorizontal="24dp">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/edit_button"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="0dp"
-                    android:layout_height="56dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:text="Edit Details"
-                    android:textAllCaps="false"
-                    android:textColor="@color/charcoal_dark"
-                    app:cornerRadius="12dp"
-                    app:strokeColor="@color/charcoal_dark"
-                    app:strokeWidth="1dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/delete_button"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="0dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="Delete Work"
-                    android:textAllCaps="false"
-                    android:textColor="@color/muted_crimson"
-                    app:cornerRadius="12dp"
-                    app:strokeColor="@color/muted_crimson"
-                    app:strokeWidth="1dp" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
+    <!-- Floating Back Button (Stays on top of Reels) -->
+    <ImageButton
+        android:id="@+id/btn_preview_back"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_margin="24dp"
+        android:background="@drawable/tag_background"
+        android:backgroundTint="#4D000000"
+        android:src="@drawable/ic_back"
+        app:tint="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

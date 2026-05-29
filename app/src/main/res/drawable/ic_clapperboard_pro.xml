@@ -1,0 +1,87 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Main Board -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M10,30 h80 v60 h-80 z" />
+
+    <!-- Top Clapper Bar (Black) -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M10,15 h80 v12 h-80 z" />
+
+    <!-- Stripes on Top Bar -->
+    <path
+        android:pathData="M20,15 l10,0 l-10,12 l-10,0 z M40,15 l10,0 l-10,12 l-10,0 z M60,15 l10,0 l-10,12 l-10,0 z M80,15 l10,0 l-10,12 l-10,0 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="45"
+                android:type="linear">
+                <item android:offset="0" android:color="#E0E0E0"/>
+                <item android:offset="0.5" android:color="#FFFFFF"/>
+                <item android:offset="1" android:color="#BDBDBD"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Stripes on Middle Bar -->
+    <path
+        android:pathData="M10,27 l10,0 l10,12 l-10,0 z M30,27 l10,0 l10,12 l-10,0 z M50,27 l10,0 l10,12 l-10,0 z M70,27 l10,0 l10,12 l-10,0 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="45"
+                android:type="linear">
+                <item android:offset="0" android:color="#E0E0E0"/>
+                <item android:offset="0.5" android:color="#FFFFFF"/>
+                <item android:offset="1" android:color="#BDBDBD"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- White Lines for Text Areas (mimicking the image) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,42 h76 v1.5 h-76 z" /> <!-- Top horizontal line -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,65 h76 v1.2 h-76 z" /> <!-- Middle horizontal line -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,75 h76 v1.2 h-76 z" /> <!-- Bottom horizontal line -->
+
+    <!-- Vertical separators -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,43 v22 h1.2 v-22 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,43 v22 h1.2 v-22 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,66 v9 h1.2 v-9 z" />
+
+    <!-- Hinge Part (Right side top) -->
+    <path
+        android:fillColor="#222222"
+        android:pathData="M75,12 q15,0 15,15 l-5,10 l-15,-5 z" />
+
+    <!-- Shiny Hinge Screws -->
+    <path
+        android:pathData="M78,18 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M85,25 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="0"
+                android:type="radial"
+                android:gradientRadius="3">
+                <item android:offset="0" android:color="#FFD700"/>
+                <item android:offset="1" android:color="#B8860B"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

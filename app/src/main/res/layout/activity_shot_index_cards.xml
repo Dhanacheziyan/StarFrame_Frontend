@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FCFBF9">
+
+    <!-- Header Container -->
+    <RelativeLayout
+        android:id="@+id/header_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/header_glitter_blue"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="20dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:layout_toEndOf="@id/btn_back"
+            android:fontFamily="sans-serif-medium"
+            android:text="Director's Shot Deck"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_toggle_mode"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:text="SANDBOX"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!-- Subtitle instruction -->
+    <TextView
+        android:id="@+id/tv_instructions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="SWIPE HORIZONTALLY TO EXPLORE SHOTS"
+        android:textColor="#757575"
+        android:textSize="12sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_container" />
+
+    <!-- ViewPager2 for swipeable Card items -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/view_pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@id/layout_indicators"
+        app:layout_constraintTop_toBottomOf="@id/tv_instructions" />
+
+    <!-- Director's Sandbox Container (Initially Gone) -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/layout_sandbox"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottom_card"
+        app:layout_constraintTop_toBottomOf="@id/tv_instructions">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <!-- Viewfinder Camera Frame Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                app:strokeColor="#D1D1D1"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+
+                <FrameLayout
+                    android:id="@+id/viewfinder_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#000000"
+                    android:clipChildren="true">
+
+                    <!-- Simulated Background (Actor) -->
+                    <ImageView
+                        android:id="@+id/ivSandboxBg"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/mytalent"
+                        android:scaleType="centerCrop" />
+
+                    <!-- Change Image Button -->
+                    <ImageButton
+                        android:id="@+id/btn_change_image"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_gravity="top|end"
+                        android:layout_margin="12dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_gallery"
+                        app:tint="@color/white"
+                        android:contentDescription="Change Scene Image" />
+
+                    <!-- Blur Foreground Overlay to simulate focus pulls -->
+                    <View
+                        android:id="@+id/vSandboxFocusBlur"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#CCFCFBF9"
+                        android:visibility="invisible"/>
+
+                    <!-- Foreground Object (Prop) -->
+                    <ImageView
+                        android:id="@+id/ivSandboxForeground"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginBottom="12dp"
+                        android:src="@drawable/ic_clipboard"
+                        app:tint="@color/charcoal" />
+
+                    <!-- Rule of Thirds Grid Lines Overlay -->
+                    <!-- Vertical Line 1 -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:layout_marginStart="120dp"
+                        android:background="#33FFFFFF" />
+                    <!-- Vertical Line 2 -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end"
+                        android:layout_marginEnd="120dp"
+                        android:background="#33FFFFFF" />
+                    <!-- Horizontal Line 1 -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_gravity="top"
+                        android:layout_marginTop="60dp"
+                        android:background="#33FFFFFF" />
+                    <!-- Horizontal Line 2 -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_gravity="bottom"
+                        android:layout_marginBottom="60dp"
+                        android:background="#33FFFFFF" />
+
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sliders Panel -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Pan Slider -->
+                    <TextView
+                        android:id="@+id/tvPanLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Camera Pan: Center Aligned"
+                        android:textColor="@color/charcoal"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                    <SeekBar
+                        android:id="@+id/sbPan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="8dp"
+                        android:max="100"
+                        android:progress="50"
+                        android:progressTint="@color/starframe_blue"
+                        android:thumbTint="@color/starframe_blue" />
+
+                    <!-- Height Slider -->
+                    <TextView
+                        android:id="@+id/tvHeightLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Camera Angle: Eye-Level Shot"
+                        android:textColor="@color/charcoal"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="8dp" />
+                    <SeekBar
+                        android:id="@+id/sbHeight"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="8dp"
+                        android:max="100"
+                        android:progress="50"
+                        android:progressTint="@color/starframe_blue"
+                        android:thumbTint="@color/starframe_blue" />
+
+                    <!-- Focus Slider -->
+                    <TextView
+                        android:id="@+id/tvFocusLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Focus Pull: Background Focus (Actor)"
+                        android:textColor="@color/charcoal"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="8dp" />
+                    <SeekBar
+                        android:id="@+id/sbFocus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="8dp"
+                        android:max="100"
+                        android:progress="90"
+                        android:progressTint="@color/starframe_blue"
+                        android:thumbTint="@color/starframe_blue" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sandbox Explanation Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/sandbox_explanation_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tv_sandbox_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Angle + Framing"
+                        android:textColor="@color/starframe_blue"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp"/>
+
+                    <LinearLayout
+                        android:id="@+id/layout_sandbox_audio_controls"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <!-- Speaker Icon -->
+                        <ImageButton
+                            android:id="@+id/btn_sandbox_speak"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:src="@drawable/ic_volume_up"
+                            app:tint="@color/starframe_blue"
+                            android:contentDescription="Speak Explanation" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"/>
+
+                        <!-- Language Toggle buttons -->
+                        <com.google.android.material.button.MaterialButtonToggleGroup
+                            android:id="@+id/toggle_sandbox_language"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:singleSelection="true"
+                            app:checkedButton="@id/btn_sandbox_lang_en">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_sandbox_lang_en"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="60dp"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:padding="0dp"
+                                android:text="EN"
+                                android:textColor="@color/starframe_blue"
+                                android:textSize="11sp"
+                                app:strokeColor="@color/starframe_blue"
+                                app:rippleColor="#1A1976D2" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_sandbox_lang_ta"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="70dp"
+                                android:layout_height="36dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:padding="0dp"
+                                android:text="தமிழ்"
+                                android:textColor="@color/starframe_blue"
+                                android:textSize="11sp"
+                                app:strokeColor="@color/starframe_blue"
+                                app:rippleColor="#1A1976D2" />
+                        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_sandbox_description"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Adjust the sliders above to see analysis."
+                        android:textColor="@color/charcoal"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Indicator Dots Container -->
+    <LinearLayout
+        android:id="@+id/layout_indicators"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toTopOf="@id/bottom_card"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Details/Action Bottom Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bottom_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Film Vocabulary Deck"
+                android:textColor="@color/starframe_blue"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Every camera shot has a psychological weight. Explore how directors use specific framing and camera angles to convey emotion, power, and narrative clues."
+                android:textColor="@color/charcoal"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                android:minLines="3"
+                android:maxLines="3"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btn_quiz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Take Direction Quiz"
+                android:backgroundTint="@color/starframe_blue"
+                android:textColor="@color/white"
+                android:fontFamily="sans-serif-medium"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -23,6 +23,12 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Edge-to-edge for all phones to remove top gap
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+
         setContentView(R.layout.activity_main);
 
         logo = findViewById(R.id.logo);
@@ -84,7 +90,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void navigateToNext() {
         new Handler().postDelayed(() -> {
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+            // Forced to show every time during development
+            Intent intent = new Intent(MainActivity.this, CinematicOnboardingActivity.class);
+            
             startActivity(intent);
             finish();
             // Cinematic fade out

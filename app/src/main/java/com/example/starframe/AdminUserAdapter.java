@@ -23,6 +23,11 @@ public class AdminUserAdapter extends RecyclerView.Adapter<AdminUserAdapter.User
         this.deleteListener = deleteListener;
     }
 
+    public void updateList(List<AdminUser> newList) {
+        this.userList = newList;
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

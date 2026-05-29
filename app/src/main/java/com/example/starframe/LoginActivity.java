@@ -22,7 +22,27 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Edge-to-edge for all phones
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+
         setContentView(R.layout.activity_login);
+
+        // Apply Window Insets for dynamic top/bottom padding
+        View mainLayout = findViewById(android.R.id.content);
+        View logoView = findViewById(R.id.login_logo);
+        
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mainLayout, (v, insets) -> {
+            androidx.core.graphics.Insets statusInsets = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars());
+            androidx.core.graphics.Insets navInsets = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars());
+            
+            logoView.setPadding(logoView.getPaddingLeft(), statusInsets.top, logoView.getPaddingRight(), logoView.getPaddingBottom());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), navInsets.bottom);
+            
+            return insets;
+        });
 
         ImageView logo = findViewById(R.id.login_logo);
         CardView loginCard = findViewById(R.id.login_card);
@@ -81,12 +101,41 @@ public class LoginActivity extends AppCompatActivity {
 
         logoFade.start();
 
+        com.google.android.material.textfield.TextInputEditText emailInput = findViewById(R.id.email_input);
+        com.google.android.material.textfield.TextInputEditText passwordInput = findViewById(R.id.password_input);
+
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(LoginActivity.this, HomeActivity.class));
-                finish();
-                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                String email = emailInput.getText().toString().trim();
+                String password = passwordInput.getText().toString().trim();
+
+                if (email.isEmpty()) {
+                    Toast.makeText(LoginActivity.this, "Please enter your email", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (password.isEmpty()) {
+                    Toast.makeText(LoginActivity.this, "Please enter your password", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                android.content.SharedPreferences prefs = getSharedPreferences("StarFramePrefs", MODE_PRIVATE);
+                String savedPassword = prefs.getString("user_password_" + email, null);
+
+                // Enforce verification of credentials registered in SharedPreferences
+                if (savedPassword != null && savedPassword.equals(password)) {
+                    
+                    // Save active user
+                    prefs.edit()
+                         .putString("logged_in_user_email", email)
+                         .apply();
+
+                    startActivity(new Intent(LoginActivity.this, HomeActivity.class));
+                    finish();
+                    overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                } else {
+                    Toast.makeText(LoginActivity.this, "Invalid email or password", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 

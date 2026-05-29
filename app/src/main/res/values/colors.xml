@@ -22,7 +22,38 @@
 
     <!-- AI Assistant -->
     <color name="chat_green">#10A37F</color>
+    <color name="ai_primary">#6366F1</color>
+    <color name="ai_bg">#020617</color>
+    <color name="ai_glass">#1AFFFFFF</color>
+    <color name="ai_accent">#10B981</color>
 
     <!-- New Theme Colors -->
     <color name="starframe_blue">#1976D2</color>
+
+    <!-- Subscription Theme -->
+    <color name="sub_background">#E8F5E9</color>
+    <color name="sub_outline">#1B5E20</color>
+    <color name="sub_button">#2E7D32</color>
+    <color name="sub_price">#1565C0</color>
+    <color name="navy_blue">#1E40AF</color>
+    <!-- Cinematic Theme -->
+    <color name="neon_purple">#BB86FC</color>
+    <color name="neon_blue">#03DAC6</color>
+    <color name="neon_gold">#FFD700</color>
+    <color name="deep_dark">#0A0A0A</color>
+    <color name="glass_bg">#1AFFFFFF</color>
+    <color name="glass_stroke">#33FFFFFF</color>
+    <color name="glow_purple">#80BB86FC</color>
+    <!-- Cinematic Theme V2 (From Image) -->
+    <color name="design_navy">#0D1B2A</color>
+    <color name="design_cyan">#00E5FF</color>
+    <color name="design_cyan_dark">#00B8D4</color>
+    <color name="design_glass_dark">#990D1B2A</color>
+    
+    <!-- Instagram-style Glittering Gradient -->
+    <color name="insta_purple">#833AB4</color>
+    <color name="insta_pink">#E1306C</color>
+    <color name="insta_orange">#F56040</color>
+    <color name="insta_yellow">#FCAF45</color>
+    <color name="insta_shadow">#33E1306C</color>
 </resources>

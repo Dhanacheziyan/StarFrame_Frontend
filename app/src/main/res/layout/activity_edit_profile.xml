@@ -1,175 +1,271 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/off_white">
+    android:background="#0F172A">
 
-    <!-- Header -->
-    <LinearLayout
-        android:id="@+id/header"
+    <!-- Original Dynamic Gradient Header Area -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:background="@drawable/glitter_blue_card_bg"
+        android:alpha="0.8" />
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="32dp"
-        app:layout_constraintTop_toTopOf="parent">
+        android:background="@android:color/transparent"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp">
 
-        <ImageButton
-            android:id="@+id/back_button"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_back"
-            app:tint="@color/charcoal_dark" />
+        <com.google.android.material.appbar.MaterialToolbar
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize">
+            
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingEnd="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:fontFamily="sans-serif-medium"
-            android:text="Edit Profile"
-            android:textColor="@color/charcoal_dark"
-            android:textSize="20sp" />
-    </LinearLayout>
+                <!-- FIXED BACK ARROW: Clear and White -->
+                <ImageButton
+                    android:id="@+id/back_button"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/glass_panel"
+                    android:src="@drawable/ic_back"
+                    app:tint="@color/white" />
 
-    <ScrollView
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:fontFamily="sans-serif-black"
+                    android:text="Profile Settings"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:letterSpacing="0.02" />
+            </RelativeLayout>
+        </com.google.android.material.appbar.MaterialToolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="match_parent"
         android:fillViewport="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="120dp">
 
-            <!-- Profile Image Section -->
-            <FrameLayout
-                android:layout_width="120dp"
-                android:layout_height="120dp"
+            <!-- High-Impact Avatar Section -->
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginBottom="32dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/edit_profile_image"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="2dp"
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:padding="6dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/ic_person"
                     app:shapeAppearanceOverlay="@style/CircleImageView"
-                    app:strokeColor="@color/starframe_blue"
-                    app:strokeWidth="2dp" />
+                    app:strokeColor="@color/white"
+                    app:strokeWidth="4dp" />
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/btn_change_photo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|end"
-                    app:fabCustomSize="36dp"
-                    app:backgroundTint="@color/starframe_blue"
+                    android:layout_alignBottom="@id/edit_profile_image"
+                    android:layout_alignEnd="@id/edit_profile_image"
+                    android:layout_marginEnd="4dp"
+                    android:layout_marginBottom="4dp"
+                    app:fabCustomSize="48dp"
+                    app:backgroundTint="#F43F5E"
                     app:srcCompat="@drawable/ic_camera"
-                    app:tint="@color/white" />
-            </FrameLayout>
+                    app:tint="@color/white"
+                    app:elevation="8dp"
+                    app:borderWidth="3dp" />
+            </RelativeLayout>
 
-            <!-- Inputs -->
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <!-- Original Solid White Form Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Full Name"
-                app:boxStrokeColor="@color/starframe_blue"
-                app:hintTextColor="@color/starframe_blue"
-                app:startIconDrawable="@drawable/ic_person"
-                app:startIconTint="@color/text_secondary">
+                app:cardCornerRadius="28dp"
+                app:cardElevation="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeWidth="0dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_name"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
-                    android:text="Dhanacheziyan"
-                    android:textColor="@color/charcoal_dark" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:orientation="vertical"
+                    android:padding="24dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Mobile Number"
-                app:boxStrokeColor="@color/starframe_blue"
-                app:hintTextColor="@color/starframe_blue"
-                app:startIconDrawable="@drawable/ic_phone"
-                app:startIconTint="@color/text_secondary">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Account Details"
+                        android:fontFamily="sans-serif-black"
+                        android:textColor="#1E293B"
+                        android:textSize="18sp"
+                        android:layout_marginBottom="24dp" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_mobile"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="phone"
-                    android:text="+91 98765 43210"
-                    android:textColor="@color/charcoal_dark" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    <!-- Floating Style Inputs (Original Design) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/tag_background"
+                        android:backgroundTint="#F8FAFC"
+                        android:padding="12dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Full Name"
+                            android:textColor="#64748B"
+                            android:textSize="11sp"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:fontFamily="sans-serif-bold" />
+                        <EditText
+                            android:id="@+id/et_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:inputType="textPersonName"
+                            android:textColor="#0F172A"
+                            android:textSize="16sp"
+                            android:paddingTop="4dp"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Email Address"
-                app:boxStrokeColor="@color/starframe_blue"
-                app:hintTextColor="@color/starframe_blue"
-                app:startIconDrawable="@drawable/ic_mail"
-                app:startIconTint="@color/text_secondary">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/tag_background"
+                        android:backgroundTint="#F8FAFC"
+                        android:padding="12dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mobile Number"
+                            android:textColor="#64748B"
+                            android:textSize="11sp"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:fontFamily="sans-serif-bold" />
+                        <EditText
+                            android:id="@+id/et_mobile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:inputType="phone"
+                            android:textColor="#0F172A"
+                            android:textSize="16sp"
+                            android:paddingTop="4dp"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textEmailAddress"
-                    android:text="dhanacheziyan@example.com"
-                    android:textColor="@color/charcoal_dark" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/tag_background"
+                        android:backgroundTint="#F8FAFC"
+                        android:padding="12dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Email Address"
+                            android:textColor="#64748B"
+                            android:textSize="11sp"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.05"
+                            android:fontFamily="sans-serif-bold" />
+                        <EditText
+                            android:id="@+id/et_email"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:inputType="textEmailAddress"
+                            android:textColor="#0F172A"
+                            android:textSize="16sp"
+                            android:paddingTop="4dp"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:hint="Bio"
-                app:boxStrokeColor="@color/starframe_blue"
-                app:hintTextColor="@color/starframe_blue"
-                app:startIconDrawable="@drawable/ic_script"
-                app:startIconTint="@color/text_secondary">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Bio"
+                        android:textColor="#64748B"
+                        android:textSize="11sp"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.05"
+                        android:fontFamily="sans-serif-bold"
+                        android:layout_marginBottom="8dp" />
+                    
+                    <EditText
+                        android:id="@+id/et_bio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/tag_background"
+                        android:backgroundTint="#F8FAFC"
+                        android:minLines="5"
+                        android:gravity="top|start"
+                        android:textColor="#0F172A"
+                        android:textSize="15sp"
+                        android:padding="16dp"
+                        android:lineSpacingExtra="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:imeOptions="actionDone" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_bio"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"
-                    android:minLines="3"
-                    android:text="Aspiring Filmmaker | Storyteller at heart."
-                    android:textColor="@color/charcoal_dark" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    <!-- FIXED SAVE BUTTON: Moved to below Bio -->
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btn_save_profile"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="24dp"
+                        android:background="@drawable/primary_button"
+                        android:text="Save Changes"
+                        android:textColor="@color/white"
+                        android:textAllCaps="false"
+                        android:fontFamily="sans-serif-bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_save_profile"
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Danger Zone -->
+            <androidx.appcompat.widget.AppCompatButton
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:text="Save Changes"
+                android:layout_marginTop="32dp"
+                android:background="@android:color/transparent"
+                android:text="Reset to default settings"
+                android:textColor="#94A3B8"
                 android:textAllCaps="false"
-                android:textSize="16sp"
-                app:backgroundTint="@color/starframe_blue"
-                app:cornerRadius="12dp" />
+                android:fontFamily="sans-serif-medium"
+                android:textSize="13sp" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

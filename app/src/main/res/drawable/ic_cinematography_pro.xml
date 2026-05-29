@@ -1,0 +1,47 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Camera Body and Lens -->
+    <path
+        android:pathData="M25,35 h45 v28 h-45 z M70,42 l12,-8 v20 l-12,-8 z M20,40 h5 v18 h-5 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="90"
+                android:type="linear">
+                <item android:offset="0" android:color="#0077B6"/>
+                <item android:offset="1" android:color="#00B4D8"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Reels on Top -->
+    <path
+        android:pathData="M38,20 a12,12 0 1,0 0.1,0 z M58,25 a10,10 0 1,0 0.1,0 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="90"
+                android:type="linear">
+                <item android:offset="0" android:color="#00B4D8"/>
+                <item android:offset="1" android:color="#90E0EF"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Tripod Legs -->
+    <path
+        android:pathData="M48,63 l-15,25 h4 l11,-20 l11,20 h4 l-15,-25 z M47,63 v25 h4 v-25 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="90"
+                android:type="linear">
+                <item android:offset="0" android:color="#480CA8"/>
+                <item android:offset="1" android:color="#560BAD"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

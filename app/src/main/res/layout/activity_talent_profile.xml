@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="@color/white">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -17,6 +17,32 @@
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="24dp">
+
+            <!-- Header with Back Button and Add Friend -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <ImageButton
+                    android:id="@+id/talent_back_button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_back"
+                    app:tint="@color/charcoal_dark" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_friend"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:text="Add to Friend"
+                    android:textColor="@color/elegant_red"
+                    app:icon="@drawable/ic_plus"
+                    app:iconTint="@color/elegant_red" />
+            </RelativeLayout>
 
             <!-- Circular Profile Image -->
             <com.google.android.material.imageview.ShapeableImageView
@@ -247,15 +273,5 @@
 
         </GridLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!-- Header with Back Button Overlay -->
-    <ImageButton
-        android:id="@+id/talent_back_button"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_margin="16dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@drawable/ic_back"
-        app:tint="@color/charcoal_dark" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

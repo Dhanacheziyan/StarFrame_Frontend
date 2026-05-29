@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/off_white">
+    android:background="@drawable/home_main_bg">
 
     <!-- Decorative elements -->
     <View
@@ -48,7 +48,7 @@
         android:layout_marginTop="32dp"
         app:cardBackgroundColor="@android:color/transparent"
         app:cardCornerRadius="24dp"
-        app:cardElevation="10dp"
+        app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -58,7 +58,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/glass_panel"
+            android:background="@drawable/bg_glass_card_glitter_pink"
             android:orientation="vertical"
             android:padding="32dp">
 
@@ -69,7 +69,7 @@
                 android:layout_gravity="center_horizontal"
                 android:fontFamily="sans-serif-medium"
                 android:text="Verify Your Email"
-                android:textColor="@color/elegant_red"
+                android:textColor="@color/white"
                 android:textSize="26sp"
                 android:letterSpacing="0.05" />
 
@@ -79,7 +79,7 @@
                 android:layout_marginTop="16dp"
                 android:gravity="center"
                 android:text="We have sent a verification link to your registered email address. Please verify to continue."
-                android:textColor="@color/text_secondary"
+                android:textColor="#94A3B8"
                 android:textSize="14sp"
                 android:lineSpacingExtra="4dp" />
 
@@ -90,7 +90,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="24dp"
                 android:text="Resend in 30s"
-                android:textColor="@color/text_secondary"
+                android:textColor="#94A3B8"
                 android:textSize="14sp" />
 
             <androidx.appcompat.widget.AppCompatButton
@@ -98,7 +98,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="32dp"
-                android:background="@drawable/primary_button"
+                android:background="@drawable/primary_button_blue"
                 android:text="Go to Login"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
@@ -112,7 +112,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="24dp"
                 android:text="Resend Verification Email"
-                android:textColor="@color/text_secondary"
+                android:textColor="#60A5FA"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:padding="8dp"

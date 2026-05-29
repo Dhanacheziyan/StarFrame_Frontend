@@ -1,5 +1,6 @@
 package com.example.starframe;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -15,7 +16,6 @@ import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
-import com.github.mikephil.charting.formatter.ValueFormatter;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -38,20 +38,30 @@ public class AdminReportsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_reports);
 
+        initializeViews();
+        setupChart();
+        startLiveUpdates();
+    }
+
+    private void initializeViews() {
         ImageButton backButton = findViewById(R.id.back_button);
         tvTotalUsers = findViewById(R.id.tv_total_users_count);
         tvLiveClock = findViewById(R.id.tv_live_clock);
         barChart = findViewById(R.id.barChart);
 
-        backButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                onBackPressed();
-            }
-        });
+        backButton.setOnClickListener(v -> onBackPressed());
 
-        setupChart();
-        startLiveUpdates();
+        // AI Assistant Button
+        findViewById(R.id.btn_ai_assistant).setOnClickListener(v -> 
+            startActivity(new Intent(this, AiAssistantActivity.class)));
+
+        // Navigation
+        findViewById(R.id.nav_home).setOnClickListener(v -> 
+            startActivity(new Intent(this, AdminDashboardActivity.class)));
+        findViewById(R.id.nav_users).setOnClickListener(v -> 
+            startActivity(new Intent(this, AdminUserManagementActivity.class)));
+        findViewById(R.id.nav_settings).setOnClickListener(v -> 
+            startActivity(new Intent(this, AdminSettingsActivity.class)));
     }
 
     private void setupChart() {
@@ -64,10 +74,11 @@ public class AdminReportsActivity extends AppCompatActivity {
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         xAxis.setDrawGridLines(false);
         xAxis.setGranularity(1f);
-        xAxis.setTextColor(Color.GRAY);
+        xAxis.setTextColor(Color.parseColor("#94A3B8")); // Slate gray for readability
 
-        barChart.getAxisLeft().setDrawGridLines(false);
-        barChart.getAxisLeft().setTextColor(Color.GRAY);
+        barChart.getAxisLeft().setDrawGridLines(true);
+        barChart.getAxisLeft().setGridColor(Color.parseColor("#1AFFFFFF"));
+        barChart.getAxisLeft().setTextColor(Color.parseColor("#94A3B8"));
         barChart.getAxisRight().setEnabled(false);
 
         // Initial Data
@@ -80,12 +91,12 @@ public class AdminReportsActivity extends AppCompatActivity {
     }
 
     private void updateChartData() {
-        BarDataSet dataSet = new BarDataSet(entries, "Users");
-        dataSet.setColor(ContextCompat.getColor(this, R.color.starframe_blue));
+        BarDataSet dataSet = new BarDataSet(entries, "Revenue");
+        dataSet.setColor(Color.parseColor("#EF4444")); // Vibrant Red
         dataSet.setDrawValues(false);
 
         BarData data = new BarData(dataSet);
-        data.setBarWidth(0.7f);
+        data.setBarWidth(0.6f);
         barChart.setData(data);
         barChart.invalidate();
     }
@@ -95,21 +106,20 @@ public class AdminReportsActivity extends AppCompatActivity {
             @Override
             public void run() {
                 // Update Clock
-                String currentTime = new SimpleDateFormat("MMM dd, hh:mm:ss a", Locale.getDefault()).format(new Date());
-                tvLiveClock.setText(currentTime + " IST • Live Data");
+                String currentTime = new SimpleDateFormat("MMM dd, hh:mm a", Locale.getDefault()).format(new Date());
+                tvLiveClock.setText(currentTime + " • Live Metrics");
 
                 // Simulate live user growth
-                if (random.nextInt(10) > 7) { 
+                if (random.nextInt(10) > 6) { 
                     int increment = random.nextInt(3);
                     currentUsers += increment;
                     tvTotalUsers.setText(String.format(Locale.US, "%,d", currentUsers));
 
                     // Add to Graph
                     timeStep++;
-                    entries.add(new BarEntry(timeStep, currentUsers / 10)); // Scaled for graph
-                    if (entries.size() > 20) {
-                        entries.remove(0); // Keep last 20 points
-                        // Re-index entries for smooth scrolling effect
+                    entries.add(new BarEntry(timeStep, 100 + random.nextInt(800))); 
+                    if (entries.size() > 12) {
+                        entries.remove(0);
                         for(int i=0; i<entries.size(); i++){
                             entries.get(i).setX(i);
                         }
@@ -118,7 +128,7 @@ public class AdminReportsActivity extends AppCompatActivity {
                     updateChartData();
                 }
 
-                handler.postDelayed(this, 1000);
+                handler.postDelayed(this, 2000);
             }
         });
     }

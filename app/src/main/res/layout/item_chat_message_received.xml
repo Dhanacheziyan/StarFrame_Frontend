@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="6dp"
+    android:gravity="start">
+
+    <!-- Group Sender Name (Visible in Group Chats) -->
+    <TextView
+        android:id="@+id/tv_sender_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginBottom="4dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="#2563EB"
+        android:textSize="11sp"
+        android:visibility="gone"
+        android:text="Sender Name" />
+
+    <!-- Text Message Bubble Container -->
+    <LinearLayout
+        android:id="@+id/layout_bubble_received"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="64dp"
+        android:background="@drawable/bg_bubble_received"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:elevation="1dp">
+
+        <!-- Quoted Message Reply Preview (inside bubble) -->
+        <LinearLayout
+            android:id="@+id/layout_reply_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#15000000"
+            android:padding="6dp"
+            android:layout_marginBottom="6dp"
+            android:visibility="gone">
+            
+            <!-- Left Quote Line -->
+            <View
+                android:layout_width="3dp"
+                android:layout_height="match_parent"
+                android:background="#2563EB" />
+            
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="8dp">
+                
+                <TextView
+                    android:id="@+id/tv_reply_sender"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sender"
+                    android:textColor="#2563EB"
+                    android:textStyle="bold"
+                    android:textSize="11sp" />
+                    
+                <TextView
+                    android:id="@+id/tv_reply_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Replying message content..."
+                    android:textColor="#475569"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_message_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Received Message"
+            android:textColor="#1E293B"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <!-- Reaction Badge Pill -->
+    <TextView
+        android:id="@+id/tv_reaction_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-6dp"
+        android:layout_marginStart="16dp"
+        android:background="@drawable/tag_background"
+        android:backgroundTint="#FFFFFF"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="👍"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        android:elevation="2dp"
+        android:visibility="gone" />
+
+    <!-- Image Message Bubble -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_message_image"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_marginEnd="64dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#E2E8F0">
+        
+        <ImageView
+            android:id="@+id/iv_message_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cinema_banner_3" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Video Message Bubble -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_message_video"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_marginEnd="64dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#E2E8F0">
+        
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/iv_video_thumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/cinema_banner_2" />
+
+            <!-- Play Icon Overlay -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_circle_blue"
+                android:backgroundTint="#99000000"
+                android:padding="12dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_play"
+                    app:tint="@color/white" />
+            </FrameLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Filmmaker Blocking Setup Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cv_blocking_card"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="64dp"
+        android:visibility="gone"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#E2E8F0">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iv_blocking_preview"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_dop" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DIRECTOR BLOCKING"
+                    android:textColor="#3B82F6"
+                    android:textSize="9sp"
+                    android:fontFamily="sans-serif-bold"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/tv_blocking_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Over-the-Shoulder Setup"
+                    android:textColor="#1E293B"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_open_blueprint"
+                    style="@style/Widget.MaterialComponents.Button.Icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="10dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="Open Blueprint"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="11sp"
+                    app:cornerRadius="8dp"
+                    app:backgroundTint="#2563EB"
+                    app:icon="@drawable/ic_play"
+                    app:iconSize="14dp"
+                    app:iconGravity="textStart" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Audio / Voice Message Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_message_audio"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="64dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp"
+        app:strokeWidth="1dp"
+        app:strokeColor="#E2E8F0"
+        app:cardBackgroundColor="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <ImageButton
+                android:id="@+id/btn_audio_play"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_circle_blue"
+                android:backgroundTint="#EFF6FF"
+                android:src="@drawable/ic_play"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                app:tint="#2563EB" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <SeekBar
+                    android:id="@+id/sb_audio_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="0dp"
+                    android:max="100"
+                    android:progress="0" />
+
+                <TextView
+                    android:id="@+id/tv_audio_duration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="0:00 / 0:08"
+                    android:textColor="#64748B"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Sticker View (Large transparent sticker) -->
+    <ImageView
+        android:id="@+id/iv_message_sticker"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginStart="8dp"
+        android:visibility="gone"
+        android:scaleType="fitCenter"
+        android:src="@drawable/starframe_logo" />
+
+</LinearLayout>

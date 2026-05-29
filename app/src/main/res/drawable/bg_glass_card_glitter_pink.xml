@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Glittering Pink/Purple/Yellow Gradient Outline -->
+    <item>
+        <shape>
+            <corners android:radius="24dp" />
+            <gradient
+                android:angle="45"
+                android:endColor="@color/insta_yellow"
+                android:centerColor="@color/insta_pink"
+                android:startColor="@color/insta_purple"
+                android:type="linear" />
+        </shape>
+    </item>
+    
+    <!-- Inner content area (Frosted Glass Translucent Dark Background) -->
+    <!-- Inset by 1.5dp to create a 1.5dp border outline -->
+    <!-- We use 95% opaque dark slate-navy to block the pink gradient from bleeding in the center -->
+    <item android:bottom="1.5dp" android:left="1.5dp" android:right="1.5dp" android:top="1.5dp">
+        <shape>
+            <corners android:radius="22.5dp" />
+            <solid android:color="#F20A0F1E" /> 
+        </shape>
+    </item>
+</layer-list>

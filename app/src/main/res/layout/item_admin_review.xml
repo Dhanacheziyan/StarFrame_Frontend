@@ -3,11 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
+    android:layout_marginHorizontal="20dp"
     android:layout_marginVertical="8dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    app:cardCornerRadius="20dp"
+    app:cardBackgroundColor="#1AFFFFFF"
+    app:strokeWidth="1dp"
+    app:strokeColor="#33FFFFFF">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,14 +21,18 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <ImageView
-                android:id="@+id/review_image"
-                android:layout_width="100dp"
-                android:layout_height="100dp"
-                android:background="#D0C4B8"
-                android:scaleType="centerCrop"
-                android:src="@drawable/starframe_logo"
-                android:alpha="0.3" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp">
+                <ImageView
+                    android:id="@+id/review_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/starframe_logo" />
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -40,9 +45,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="The Silent Frame"
-                    android:textColor="@color/charcoal_dark"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    android:fontFamily="sans-serif-bold" />
 
                 <TextView
                     android:id="@+id/review_user_info"
@@ -50,7 +55,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="Dhanacheziyan • Director"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="#94A3B8"
                     android:textSize="13sp" />
 
                 <TextView
@@ -59,7 +64,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="Oct 25, 2023"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="#64748B"
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
@@ -72,28 +77,29 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_reject"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="44dp"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:text="Reject"
+                android:text="Decline"
                 android:textAllCaps="false"
-                android:textColor="@color/muted_crimson"
-                app:cornerRadius="8dp"
-                app:strokeColor="@color/muted_crimson" />
+                android:textColor="#F87171"
+                android:textSize="13sp"
+                app:cornerRadius="10dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_approve"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="44dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:backgroundTint="#2E7D32"
+                android:backgroundTint="#EF4444"
                 android:text="Approve"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                app:cornerRadius="8dp" />
+                android:textSize="13sp"
+                app:cornerRadius="10dp" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

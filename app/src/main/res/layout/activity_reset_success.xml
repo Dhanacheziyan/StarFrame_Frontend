@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/off_white">
+    android:background="@drawable/home_main_bg">
 
     <!-- Decorative elements -->
     <View
@@ -48,7 +48,7 @@
         android:layout_marginTop="32dp"
         app:cardBackgroundColor="@android:color/transparent"
         app:cardCornerRadius="24dp"
-        app:cardElevation="10dp"
+        app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -58,17 +58,19 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/glass_panel"
+            android:background="@drawable/bg_glass_card_glitter_pink"
             android:orientation="vertical"
             android:padding="32dp">
 
             <!-- Success Indicator (Circle with checkmark) -->
-            <View
+            <ImageView
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:layout_gravity="center_horizontal"
-                android:background="@drawable/primary_button"
-                android:alpha="0.8"
+                android:background="@drawable/primary_button_blue"
+                android:src="@drawable/ic_check"
+                android:padding="16dp"
+                app:tint="@color/white"
                 android:layout_marginBottom="16dp" />
 
             <TextView
@@ -77,8 +79,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:fontFamily="sans-serif-medium"
-                android:text="Password Updated Successfully"
-                android:textColor="@color/elegant_red"
+                android:text="Password Updated"
+                android:textColor="@color/white"
                 android:textSize="24sp"
                 android:letterSpacing="0.02" />
 
@@ -88,7 +90,7 @@
                 android:layout_marginTop="16dp"
                 android:gravity="center"
                 android:text="Your password has been reset successfully. You can now log in with your new password."
-                android:textColor="@color/text_secondary"
+                android:textColor="#94A3B8"
                 android:textSize="14sp"
                 android:lineSpacingExtra="4dp" />
 
@@ -97,7 +99,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="32dp"
-                android:background="@drawable/primary_button"
+                android:background="@drawable/primary_button_blue"
                 android:text="Go to Login"
                 android:textAllCaps="false"
                 android:textColor="@color/white"

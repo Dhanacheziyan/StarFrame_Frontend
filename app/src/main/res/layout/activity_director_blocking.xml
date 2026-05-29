@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FCFBF9">
+
+    <!-- Header Container -->
+    <RelativeLayout
+        android:id="@+id/header_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/header_glitter_blue"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:layout_toEndOf="@id/btn_back"
+            android:fontFamily="sans-serif-medium"
+            android:text="Staging &amp; Blocking Board"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+    </RelativeLayout>
+
+    <!-- Subtitle Instruction -->
+    <TextView
+        android:id="@+id/tv_instructions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="TAP ELEMENT TO ROTATE | DRAG TO MOVE"
+        android:textColor="#757575"
+        android:textSize="12sp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_container" />
+
+    <!-- Top Control Row -->
+    <LinearLayout
+        android:id="@+id/top_control_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/tv_instructions">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Active Cam: "
+            android:textColor="#757575"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_cam_a"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dept_tab_active"
+            android:backgroundTint="@color/starframe_blue"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="Cam A"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginEnd="6dp" />
+
+        <TextView
+            android:id="@+id/btn_cam_b"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dept_tab_normal"
+            android:backgroundTint="#E0E0E0"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="Cam B"
+            android:textColor="#212121"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginEnd="6dp" />
+
+        <TextView
+            android:id="@+id/btn_cam_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dept_tab_normal"
+            android:backgroundTint="#E0E0E0"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="Cam C"
+            android:textColor="#212121"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btn_toggle_prop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dept_tab_normal"
+            android:backgroundTint="#E0E0E0"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:text="+ Table"
+            android:textColor="#212121"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Guideline to lock bottom of grid canvas at 63% height for a larger canvas -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_canvas_bottom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.63" />
+
+    <!-- 2D Canvas Container (GRID AREA: KEPT LARGER & COHESIVE DARK) -->
+    <FrameLayout
+        android:id="@+id/canvas_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        android:background="#0C1324"
+        app:layout_constraintBottom_toTopOf="@id/guideline_canvas_bottom"
+        app:layout_constraintTop_toBottomOf="@id/top_control_row">
+
+        <!-- Custom Drawing Blueprint Canvas -->
+        <com.example.starframe.BlueprintCanvasView
+            android:id="@+id/blueprint_canvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Actor A Overlay View -->
+        <TextView
+            android:id="@+id/tv_actor_a"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_verified_circle"
+            android:backgroundTint="#FFC107"
+            android:gravity="center"
+            android:text="A"
+            android:textColor="#121212"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Actor B Overlay View -->
+        <TextView
+            android:id="@+id/tv_actor_b"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_verified_circle"
+            android:backgroundTint="#FF5252"
+            android:gravity="center"
+            android:text="B"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Table Prop Overlay View (Initially Gone) -->
+        <TextView
+            android:id="@+id/tv_prop_table"
+            android:layout_width="80dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_verified_circle"
+            android:backgroundTint="#90A4AE"
+            android:gravity="center"
+            android:text="Table"
+            android:textColor="#121212"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+        <!-- Camera A Overlay View -->
+        <ImageView
+            android:id="@+id/iv_camera"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_verified_circle"
+            android:backgroundTint="#00E5FF"
+            android:padding="10dp"
+            android:src="@drawable/ic_camera"
+            app:tint="#121212"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Camera B Overlay View -->
+        <ImageView
+            android:id="@+id/iv_camera_b"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_verified_circle"
+            android:backgroundTint="#BB86FC"
+            android:padding="10dp"
+            android:src="@drawable/ic_camera"
+            app:tint="#121212"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- Camera C Overlay View -->
+        <ImageView
+            android:id="@+id/iv_camera_c"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_verified_circle"
+            android:backgroundTint="#03DAC6"
+            android:padding="10dp"
+            android:src="@drawable/ic_camera"
+            app:tint="#121212"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <!-- PIP Viewfinder Camera Preview Overlay (LARGER REC VIEW: 160dp x 115dp) -->
+        <com.example.starframe.ViewfinderPreviewView
+            android:id="@+id/viewfinder_preview"
+            android:layout_width="160dp"
+            android:layout_height="115dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="12dp"
+            android:elevation="6dp" />
+
+    </FrameLayout>
+
+    <!-- Controls & Custom Toggles Panel -->
+    <LinearLayout
+        android:id="@+id/control_panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/guideline_canvas_bottom"
+        app:layout_constraintBottom_toTopOf="@id/scroll_presets">
+
+        <!-- Selected Element Name & Angle Value -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp">
+
+            <TextView
+                android:id="@+id/tv_selected_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rotate Selected: Camera A"
+                android:textColor="@color/charcoal"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/tv_angle_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:text="0°"
+                android:textColor="@color/starframe_blue"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- Multi-purpose rotation seekbar -->
+        <SeekBar
+            android:id="@+id/sb_rotation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="360"
+            android:progress="0"
+            android:progressTint="@color/starframe_blue"
+            android:thumbTint="@color/starframe_blue"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Timeline Recording Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tv_record_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Blocking Motion: Stopped"
+                android:textColor="#757575"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_record"
+                style="?android:attr/buttonStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="Record"
+                android:textSize="10sp"
+                android:backgroundTint="#FF5252"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btn_play"
+                style="?android:attr/buttonStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="Play"
+                android:textSize="10sp"
+                android:backgroundTint="@color/starframe_blue"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btn_clear_path"
+                style="?android:attr/buttonStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="Clear"
+                android:textSize="10sp"
+                android:backgroundTint="#E0E0E0"
+                android:textColor="#212121" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Presets Horizontal chips -->
+    <HorizontalScrollView
+        android:id="@+id/scroll_presets"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/control_panel"
+        app:layout_constraintBottom_toTopOf="@id/bottom_card">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingVertical="4dp">
+
+            <!-- OTS Preset -->
+            <TextView
+                android:id="@+id/preset_ots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dept_tab_normal"
+                android:backgroundTint="#E0E0E0"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="🎬 Over-the-Shoulder"
+                android:textColor="#212121"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- Standoff Preset -->
+            <TextView
+                android:id="@+id/preset_standoff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dept_tab_normal"
+                android:backgroundTint="#E0E0E0"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="🎬 Dramatic Standoff"
+                android:textColor="#212121"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- Interrogation Preset -->
+            <TextView
+                android:id="@+id/preset_interrogation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dept_tab_normal"
+                android:backgroundTint="#E0E0E0"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp"
+                android:text="🎬 Interrogation Set"
+                android:textColor="#212121"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Explanatory Bottom Card (LIGHT THEME VIEW) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bottom_card"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
+        android:layout_margin="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scroll_presets"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- Card Header: Title + Language Switcher + Read Aloud Controls -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tv_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="Staging Analysis"
+                    android:textColor="@color/starframe_blue"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- TTS Speak Button -->
+                    <ImageButton
+                        android:id="@+id/btn_blocking_speak"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_volume_up"
+                        android:contentDescription="Read Aloud"
+                        android:layout_marginEnd="8dp"
+                        app:tint="@color/starframe_blue" />
+
+                    <!-- Language Switcher Button inside Bottom Card -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_blocking_lang"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:paddingHorizontal="10dp"
+                        android:minWidth="0dp"
+                        android:text="EN"
+                        android:textColor="@color/starframe_blue"
+                        app:strokeColor="@color/starframe_blue"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Fixed Height Scrollable Description Container to prevent layout shift -->
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="95dp"
+                android:layout_marginBottom="12dp"
+                android:scrollbars="vertical"
+                android:fadeScrollbars="false">
+
+                <TextView
+                    android:id="@+id/tv_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Drag Actor A, Actor B, and the cameras around the board. Switch between active cameras to update viewfinder perspectives, record actor blocking paths, or apply Hollywood director presets."
+                    android:textColor="@color/charcoal"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp" />
+            </androidx.core.widget.NestedScrollView>
+
+            <Button
+                android:id="@+id/btn_quiz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Take Staging Quiz"
+                android:backgroundTint="@color/starframe_blue"
+                android:textColor="@color/white"
+                android:fontFamily="sans-serif-medium"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

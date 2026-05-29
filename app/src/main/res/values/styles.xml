@@ -1,49 +1,45 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="CircleImageView" parent="">
-        <item name="cornerSize">50%</item>
-    </style>
-    <style name="CircleImage" parent="">
-        <item name="cornerSize">50%</item>
-    </style>
+    <!-- ShapeableImageView Styles -->
     <style name="RoundedImageView" parent="">
-        <item name="cornerSize">12dp</item>
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
     </style>
 
-    <style name="TabTextAppearance" parent="TextAppearance.Design.Tab">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="textAllCaps">false</item>
+    <style name="CircleImageView" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
-
-    <!-- About Screen Styles -->
+    
+    <!-- About Activity Styles -->
     <style name="SectionHeader">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">16dp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">@color/muted_crimson</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:textColor">@color/charcoal_dark</item>
+        <item name="android:textSize">18sp</item>
     </style>
 
     <style name="BulletPoint">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:orientation">horizontal</item>
         <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:orientation">horizontal</item>
     </style>
 
     <style name="Bullet">
-        <item name="android:layout_width">6dp</item>
-        <item name="android:layout_height">6dp</item>
-        <item name="android:layout_marginTop">8dp</item>
-        <item name="android:background">@color/muted_crimson</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:text">• </item>
+        <item name="android:textColor">@color/elegant_red</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="BulletText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginStart">8dp</item>
         <item name="android:textColor">@color/charcoal_dark</item>
         <item name="android:textSize">14sp</item>
     </style>
@@ -51,8 +47,8 @@
     <style name="InfoRow">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:layout_marginBottom">8dp</item>
     </style>
 
     <style name="InfoLabel">
@@ -70,4 +66,12 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- Additional missing styles -->
+    <style name="TabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="CircleImage" parent="CircleImageView" />
 </resources>

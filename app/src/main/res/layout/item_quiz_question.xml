@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#E0E0E0">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvQuestionNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Question 01"
+            android:textColor="@color/elegant_red"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textAllCaps="true" />
+
+        <TextView
+            android:id="@+id/tvQuestionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="What is the MOST important responsibility of a film director?"
+            android:textColor="@color/charcoal_dark"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <RadioGroup
+            android:id="@+id/rgOptions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <RadioButton
+                android:id="@+id/rbOption1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/input_background"
+                android:backgroundTint="#F8F9FA"
+                android:button="@null"
+                android:padding="14dp"
+                android:drawablePadding="12dp"
+                android:text="Managing theatre bookings"
+                android:textColor="@color/charcoal_dark"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbOption2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/input_background"
+                android:backgroundTint="#F8F9FA"
+                android:button="@null"
+                android:padding="14dp"
+                android:drawablePadding="12dp"
+                android:text="Translating the script into visual storytelling"
+                android:textColor="@color/charcoal_dark"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbOption3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/input_background"
+                android:backgroundTint="#F8F9FA"
+                android:button="@null"
+                android:padding="14dp"
+                android:drawablePadding="12dp"
+                android:text="Selling movie tickets"
+                android:textColor="@color/charcoal_dark"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbOption4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/input_background"
+                android:backgroundTint="#F8F9FA"
+                android:button="@null"
+                android:padding="14dp"
+                android:drawablePadding="12dp"
+                android:text="Designing posters"
+                android:textColor="@color/charcoal_dark"
+                android:textSize="14sp" />
+        </RadioGroup>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

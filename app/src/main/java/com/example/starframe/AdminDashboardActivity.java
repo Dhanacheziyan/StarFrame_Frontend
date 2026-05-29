@@ -23,16 +23,25 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         // Stats TextViews
         TextView tvTotalUsers = findViewById(R.id.tv_total_users);
-        TextView tvTotalUploads = findViewById(R.id.tv_total_uploads);
         TextView tvAvgRating = findViewById(R.id.tv_avg_rating);
         TextView tvActiveSubs = findViewById(R.id.tv_active_subs);
+        TextView tvRevenue = findViewById(R.id.tv_revenue);
+        android.view.View btnNotifications = findViewById(R.id.btn_notifications);
+        android.view.View btnProfile = findViewById(R.id.btn_profile);
 
-        // For now, setting some "Live" feel dummy data
-        // When you connect database, you will fetch real values here.
+        btnNotifications.setOnClickListener(v -> {
+            Toast.makeText(this, "Push Notification Center coming soon!", Toast.LENGTH_SHORT).show();
+        });
+
+        btnProfile.setOnClickListener(v -> {
+            startActivity(new Intent(AdminDashboardActivity.this, AdminProfileActivity.class));
+        });
+
+        // Set Dummy Data for Marvel Dashboard
         tvTotalUsers.setText("1,540");
-        tvTotalUploads.setText("5,280");
-        tvAvgRating.setText("4.8");
-        tvActiveSubs.setText("920");
+        tvRevenue.setText("₹45.2k");
+        tvAvgRating.setText("98%"); // Used for Satisfaction
+        tvActiveSubs.setText("100%"); // Used for Uptime
 
         cardIssues.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -64,5 +73,17 @@ public class AdminDashboardActivity extends AppCompatActivity {
                 startActivity(new Intent(AdminDashboardActivity.this, AdminReportsActivity.class));
             }
         });
+
+        // AI Assistant Button
+        findViewById(R.id.btn_ai_assistant).setOnClickListener(v -> 
+            startActivity(new Intent(AdminDashboardActivity.this, AiAssistantActivity.class)));
+
+        // Navigation
+        findViewById(R.id.nav_users).setOnClickListener(v -> 
+            startActivity(new Intent(this, AdminUserManagementActivity.class)));
+        findViewById(R.id.nav_reports).setOnClickListener(v -> 
+            startActivity(new Intent(this, AdminReportsActivity.class)));
+        findViewById(R.id.nav_settings).setOnClickListener(v -> 
+            startActivity(new Intent(this, AdminSettingsActivity.class)));
     }
 }

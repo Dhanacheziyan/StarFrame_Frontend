@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <!-- Header Container -->
+    <RelativeLayout
+        android:id="@+id/header_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E1E1E"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:layout_toEndOf="@id/btn_back"
+            android:fontFamily="sans-serif-medium"
+            android:text="Cinematography Analysis"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+    </RelativeLayout>
+
+    <!-- Visual Area Container -->
+    <FrameLayout
+        android:id="@+id/frame_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        android:background="#000000"
+        app:layout_constraintBottom_toTopOf="@id/toggle_panel"
+        app:layout_constraintTop_toBottomOf="@id/header_container">
+
+        <!-- Main Movie Still Frame -->
+        <ImageView
+            android:id="@+id/iv_still_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cinema_banner_1" />
+
+        <!-- DARK OVERLAY (Toggled for details) -->
+        <View
+            android:id="@+id/v_dimmer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#88000000"
+            android:visibility="gone" />
+
+        <!-- ==================== composition grid ==================== -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/grid_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <!-- Horizontal Grid Line 1 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#8000E5FF"
+                app:layout_constraintBottom_toTopOf="@id/guideline_h1" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.33" />
+
+            <!-- Horizontal Grid Line 2 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#8000E5FF"
+                app:layout_constraintBottom_toTopOf="@id/guideline_h2" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_h2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.66" />
+
+            <!-- Vertical Grid Line 1 -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#8000E5FF"
+                app:layout_constraintEnd_toStartOf="@id/guideline_v1" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.33" />
+
+            <!-- Vertical Grid Line 2 -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="#8000E5FF"
+                app:layout_constraintEnd_toStartOf="@id/guideline_v2" />
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_v2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.66" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ==================== lighting overlay indicators ==================== -->
+        <RelativeLayout
+            android:id="@+id/lighting_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <!-- Key Light Chip Indicator -->
+            <TextView
+                android:id="@+id/indicator_key_light"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/active_lang_gradient"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:text="💡 Key Light (Side)"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Fill Light Chip Indicator -->
+            <TextView
+                android:id="@+id/indicator_fill_light"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="16dp"
+                android:background="#4000E5FF"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:text="💡 Fill Light (Front-Left)"
+                android:textColor="#00E5FF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- Back Light Chip Indicator -->
+            <TextView
+                android:id="@+id/indicator_back_light"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="24dp"
+                android:background="#40E040FB"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:text="💡 Rim/Back Light (Behind)"
+                android:textColor="#E040FB"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+    </FrameLayout>
+
+    <!-- Toggle Controls Panel -->
+    <LinearLayout
+        android:id="@+id/toggle_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="12dp"
+        android:gravity="center"
+        app:layout_constraintBottom_toTopOf="@id/bottom_card">
+
+        <Button
+            android:id="@+id/btn_toggle_grid"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:text="Composition Grid"
+            android:backgroundTint="#2A2A2A"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"/>
+
+        <Button
+            android:id="@+id/btn_toggle_lighting"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Lighting Vectors"
+            android:backgroundTint="#2A2A2A"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"/>
+    </LinearLayout>
+
+    <!-- Details Card Info -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/bottom_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#1E1E1E"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="12dp"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cinematography Analysis"
+                android:textColor="#00E5FF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Toggle between 'Composition Grid' and 'Lighting Vectors' buttons above. Read the cinematic strategies applied in this professional still frame."
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btn_quiz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Take Cinematography Quiz"
+                android:backgroundTint="#00E5FF"
+                android:textColor="#121212"
+                android:fontFamily="sans-serif-medium"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

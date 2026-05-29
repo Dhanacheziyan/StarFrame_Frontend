@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base Deep Blue -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#0284C7"
+                android:centerColor="#0369A1"
+                android:endColor="#075985"
+                android:type="linear" />
+        </shape>
+    </item>
+    
+    <!-- Top Left Cyan Glow (Glitter effect) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="600dp"
+                android:centerX="20%"
+                android:centerY="20%"
+                android:startColor="#4038BDF8"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Bottom Right Royal Blue Glow -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="800dp"
+                android:centerX="80%"
+                android:centerY="80%"
+                android:startColor="#300EA5E9"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

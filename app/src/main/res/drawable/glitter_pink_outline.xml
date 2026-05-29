@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Shadow/Glow effect -->
+    <item>
+        <shape>
+            <corners android:radius="16dp" />
+            <solid android:color="@color/insta_shadow" />
+        </shape>
+    </item>
+    
+    <!-- The main Instagram outline -->
+    <item android:bottom="2dp" android:left="2dp" android:right="2dp" android:top="2dp">
+        <shape>
+            <corners android:radius="14dp" />
+            <gradient
+                android:angle="45"
+                android:endColor="@color/insta_yellow"
+                android:centerColor="@color/insta_pink"
+                android:startColor="@color/insta_purple"
+                android:type="linear" />
+        </shape>
+    </item>
+    
+    <!-- Inner content area (White) -->
+    <item android:bottom="4dp" android:left="4dp" android:right="4dp" android:top="4dp">
+        <shape>
+            <corners android:radius="12dp" />
+            <solid android:color="@color/white" />
+        </shape>
+    </item>
+</layer-list>
